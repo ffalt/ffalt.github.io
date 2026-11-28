@@ -1,11 +1,12 @@
-# ffalt.github.io
+# https://ffalt.github.io
 
-Static site served straight from this repository by GitHub Pages. Provides featured projects on https://github.com/ffalt and a little unicode font tool.
+Static site served straight from this repository by GitHub Pages. Provides featured projects on GitHub and a little unicode font tool.
 
 ## Github Stats
 
-[![GitHub Streak](https://streak-stats.demolab.com?user=ffalt&theme=whatsapp-dark2&card_width=830)](https://git.io/streak-stats)
+<p align="center">
 
+[![GitHub Streak](https://streak-stats.demolab.com?user=ffalt&theme=whatsapp-dark2&card_width=830)](https://git.io/streak-stats)
 
 <picture>
   <source
@@ -24,3 +25,4 @@ Static site served straight from this repository by GitHub Pages. Provides featu
   <!-- light mode -->
   <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=ffalt&theme=light_github" />
 </picture>
+</p>
