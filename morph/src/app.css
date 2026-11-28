@@ -1,0 +1,347 @@
+@import url("../../assets/css/base.css");
+
+/* --radius is only ever used by this app's icon buttons and toast */
+:root {
+	--radius: 3px;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+.label {
+	display: flex;
+	gap: .75rem;
+	align-items: baseline;
+	margin: 0;
+	font-family: var(--mono);
+	font-size: .62rem;
+	font-weight: 400;
+	letter-spacing: .18em;
+	color: var(--muted);
+	text-transform: uppercase;
+}
+
+.icon-button {
+	display: inline-flex;
+	padding: 2px;
+	color: var(--muted);
+	cursor: pointer;
+	background: none;
+	border: 0;
+	border-radius: var(--radius);
+}
+
+.icon-button:hover, .icon-button:focus-visible {
+	color: var(--fg);
+}
+
+.icon-button svg {
+	width: 1.15em;
+	height: 1.15em;
+	fill: currentColor;
+}
+
+.masthead {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .25rem 1.5rem;
+	align-items: center;
+	justify-content: center;
+	padding: 1rem 1.25rem .75rem;
+}
+
+.app-nav {
+	margin: 0;
+	font-family: var(--mono);
+	font-size: .66rem;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+}
+
+.view {
+	width: 100%;
+	max-width: 70rem;
+	padding: 0 1.25rem 4rem;
+	margin: 0 auto;
+}
+
+.tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1rem;
+	justify-content: center;
+	padding: 0;
+	margin: 0 0 1rem;
+	list-style: none;
+}
+
+.tabs a {
+	display: inline-block;
+	padding: 4px 0 3px;
+	font-weight: 700;
+	color: var(--muted);
+	text-decoration: none;
+	border-bottom: 2px solid transparent;
+	transition: transform .2s linear, color .2s linear, border-color .2s linear;
+}
+
+.tabs a:hover, .tabs a:focus-visible {
+	color: var(--fg);
+	border-bottom-color: var(--line);
+	transform: scale(1.1);
+}
+
+.tabs a[aria-current] {
+	color: var(--fg);
+	border-bottom-color: var(--fg);
+}
+
+.morph-tabs {
+	gap: .45rem 1.1rem;
+	justify-content: center;
+	padding-bottom: 1rem;
+	margin-bottom: 0;
+	border-bottom: 1px solid var(--line);
+}
+
+.morph-tabs a {
+	padding: .1rem 0;
+	font-size: .85rem;
+	font-weight: 400;
+	line-height: 1.5;
+	margin-left: 10px;
+	margin-right: 10px;
+	border-bottom-width: 1px;
+}
+
+.specimen {
+	padding: 1.5rem 0 1.25rem;
+}
+
+.specimen-index {
+	margin-left: auto;
+	font-variant-numeric: tabular-nums;
+}
+
+.specimen-face {
+	margin: .75rem 0 0;
+	font-size: clamp(2rem, 7vw, 3.25rem);
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+}
+
+.specimen-plain {
+	margin: .15rem 0 0;
+	font-family: var(--mono);
+	font-size: .8rem;
+	letter-spacing: .04em;
+	color: var(--muted);
+}
+
+.panes {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.5rem;
+	padding-top: 1.25rem;
+	margin-bottom: 1.5rem;
+	border-top: 1px solid var(--line);
+}
+
+@media (min-width: 48rem) {
+	.panes {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.masthead {
+		justify-content: space-between;
+	}
+
+	.morph-tabs {
+		justify-content: space-between;
+	}
+}
+
+.pane-head {
+	margin-bottom: .45rem;
+}
+
+.pane-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-top: .45rem;
+}
+
+textarea {
+	width: 100%;
+	padding: .6rem .75rem;
+	font-family: var(--mono);
+	font-size: .95rem;
+	line-height: 1.6;
+	color: var(--fg);
+	background-color: rgb(0 0 0 / .25);
+	border: 0;
+	border-left: 2px solid var(--line);
+	text-shadow: none;
+	resize: vertical;
+}
+
+textarea:focus-visible {
+	border-left-color: var(--fg);
+	outline: 0;
+}
+
+.specimen-field {
+	font-family: var(--font);
+	font-size: 1.15rem;
+	line-height: 1.8;
+}
+
+.panes textarea {
+	height: 20rem;
+}
+
+.options {
+	padding-top: 1rem;
+	margin-top: .5rem;
+	border-top: 1px solid var(--line);
+}
+
+input[type="range"] {
+	width: 100%;
+	accent-color: #fff;
+}
+
+input[type="checkbox"], input[type="radio"] {
+	accent-color: #fff;
+}
+
+.options-grid {
+	display: grid;
+	gap: 1rem 1.5rem;
+	margin-top: .75rem;
+	grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+}
+
+.options label {
+	display: block;
+	font-size: .85rem;
+}
+
+/* A button that reads as a link - the zalgo presets are actions, not destinations */
+.link-button {
+	padding: 0;
+	font: inherit;
+	color: var(--fg);
+	cursor: pointer;
+	background: none;
+	border: 0;
+	border-bottom: 1px solid var(--line);
+}
+
+.link-button:hover, .link-button:focus-visible {
+	border-bottom-color: var(--fg);
+}
+
+.zalgo-presets {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .75rem;
+	font-size: .85rem;
+}
+
+.info {
+	margin-top: 1rem;
+	font-family: var(--mono);
+	font-size: .7rem;
+	letter-spacing: .08em;
+	color: var(--muted);
+}
+
+.info a {
+	color: var(--muted);
+}
+
+.previews {
+	display: flex;
+	flex-direction: column;
+}
+
+.preview {
+	padding: 1.4rem 0;
+	border-top: 1px solid var(--line);
+	content-visibility: auto;
+	contain-intrinsic-size: auto 11rem;
+}
+
+.preview-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .35rem 1.25rem;
+	align-items: baseline;
+	justify-content: space-between;
+}
+
+.preview-face {
+	font-size: 1.6rem;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+.preview-meta {
+	display: flex;
+	gap: 1rem;
+	align-items: baseline;
+	margin-left: auto;
+}
+
+.preview-text {
+	padding: .9rem 0 .2rem;
+	font-size: 1.1rem;
+	line-height: 2.1;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.preview .options {
+	margin-top: 1rem;
+	border-top-style: dashed;
+}
+
+/* Toast - a CSS transition, no animation library */
+.toast {
+	position: fixed;
+	right: 1rem;
+	bottom: 1rem;
+	z-index: 20;
+	max-width: min(28rem, calc(100vw - 2rem));
+	padding: .75rem 1rem;
+	color: #1e3d22;
+	background: #dff0d8;
+	border: 1px solid #c4e0b8;
+	border-radius: var(--radius);
+	text-shadow: none;
+	opacity: 0;
+	transition: opacity .4s ease, visibility .4s;
+	visibility: hidden;
+}
+
+.toast[data-visible] {
+	opacity: 1;
+	visibility: visible;
+}
+
+.noscript {
+	padding: 4rem 1rem;
+	text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tabs a:hover, .tabs a[aria-current] {
+		transform: none;
+	}
+}

@@ -1,9 +1,18 @@
-// Lunicode.js
-// from lunicode.com
-// on GitHub: https://github.com/combatwombat/Lunicode.js
-// Copyright © 2012 Robert Gerlach - robsite.net
-function Lunicode() {
+// Lunicode.js - vendored from https://github.com/combatwombat/Lunicode.js
+// Copyright (c) 2012 Robert Gerlach - robsite.net
+//
+// Three edits are applied to the upstream file. Re-apply them after any update:
+//   1. "module.exports = new Lunicode();" on line 1 is replaced by "export { Lunicode };"
+//      at the end, because this is loaded as an ES module.
+//   2. Every "for (i in x)" becomes "for (var i in x)". The bare loop variable is an
+//      implicit global, which is a ReferenceError under module strict mode.
+//   3. In the bent map, '1' and '8' are restored to '\uD835\uDFD9' and '\uD835\uDFE0'
+//      (U+1D7D9 and U+1D7E0). Upstream has replacement characters there: both are astral,
+//      so a lossy re-save destroyed them, and the damage has grown over time (2 U+FFFD in
+//      the 2014 copy, 6 today). Recovered from the intact build still served at
+//      lunicode.com/js/lunicode.min.js, and written as escapes so it cannot recur.
 
+function Lunicode() {
   this.tools = {
 
     // Flip/rotate Text by 180°
@@ -12,7 +21,7 @@ function Lunicode() {
       init: function() {
 
         // invert the map
-        for (i in this.map) {
+        for (var i in this.map) {
           this.map[this.map[i]] = i;
         }
 
@@ -20,16 +29,16 @@ function Lunicode() {
 
       encode: function(text) {
         var ret = [],
-            ch;
+          ch;
 
         for (var i = 0, len = text.length; i < len; i++) {
           ch = text.charAt(i);
 
           // combining diacritical marks: combine with previous character for ä,ö,ü,...
           if (i > 0 && (ch == '\u0324' ||
-                        ch == '\u0317' ||
-                        ch == '\u0316' ||
-                        ch == '\u032e')) {
+            ch == '\u0317' ||
+            ch == '\u0316' ||
+            ch == '\u032e')) {
             ch = this.map[text.charAt(i-1) + ch];
             ret.pop();
 
@@ -52,16 +61,16 @@ function Lunicode() {
       // same as encode(), for now...
       decode: function(text) {
         var ret = [],
-            ch;
+          ch;
 
         for (var i = 0, len = text.length; i < len; i++) {
           ch = text.charAt(i);
 
           // combining diacritical marks: combine with previous character for ä,ö,ü,...
           if (i > 0 && (ch == '\u0324' ||
-                        ch == '\u0317' ||
-                        ch == '\u0316' ||
-                        ch == '\u032e')) {
+            ch == '\u0317' ||
+            ch == '\u0316' ||
+            ch == '\u032e')) {
             ch = this.map[text.charAt(i-1) + ch];
             ret.pop();
 
@@ -78,111 +87,110 @@ function Lunicode() {
       },
 
       map: {
-          // Thanks to
-          // - David Faden: http://www.revfad.com/flip.html
-          // - http://en.wikipedia.org/wiki/Transformation_of_text
-          'a' : '\u0250',
-          'b' : 'q',
-          'c' : '\u0254',
-          'd' : 'p',
-          'e' : '\u01DD',
-          'f' : '\u025F',
-          'g' : '\u0253',
-          'h' : '\u0265',
-          'i' : '\u0131',
-          'j' : '\u027E',
-          'k' : '\u029E',
-          'l' : '\u006C',
-          'm' : '\u026F',
-          'n' : 'u',
-          'r' : '\u0279',
-          't' : '\u0287',
-		  'u' : 'n',
-		  'v' : '\u028C',
-          'w' : '\u028D',
-          'y' : '\u028E',
-          'A' : '\u2200',
-          'B' : 'ᙠ',
-          'C' : '\u0186',
-          'D' : 'ᗡ',
-          'E' : '\u018e',
-          'F' : '\u2132',
-          'G' : '\u2141',
-          'J' : '\u017f',
-          'K' : '\u22CA',
-          'L' : '\u02e5',
-          'M' : 'W',
-          'P' : '\u0500',
-          'Q' : '\u038C',
-          'R' : '\u1D1A',
-          'T' : '\u22a5',
-          'U' : '\u2229',
-          'V' : '\u039B',
-          'Y' : '\u2144',
-          '1' : '\u21c2',
-          '2' : '\u1105',
-          '3' : '\u0190',
-          '4' : '\u3123',
-          '5' : '\u078e',
-          '6' : '9',
-          '7' : '\u3125',
-          '&' : '\u214b',
-          '.' : '\u02D9',
-          '"' : '\u201e',
-          ';' : '\u061b',
-          '[' : ']',
-          '(' : ')',
-          '{' : '}',
-          '?' : '\u00BF',
-          '!' : '\u00A1',
-          "\'" : ',',
-          '<' : '>',
-          '\u203E' : '_',
-          '\u00AF' : '_',
-          '\u203F' : '\u2040',
-          '\u2045' : '\u2046',
-          '\u2234' : '\u2235',
-          '\r' : '\n',
-          'ß' : 'ᙠ',
+        // Thanks to
+        // - David Faden: http://www.revfad.com/flip.html
+        // - http://en.wikipedia.org/wiki/Transformation_of_text
+        'a' : '\u0250',
+        'b' : 'q',
+        'c' : '\u0254',
+        'd' : 'p',
+        'e' : '\u01DD',
+        'f' : '\u025F',
+        'g' : '\u0253',
+        'h' : '\u0265',
+        'i' : '\u0131',
+        'j' : '\u027E',
+        'k' : '\u029E',
+        'l' : '\u006C',
+        'm' : '\u026F',
+        'n' : 'u',
+        'r' : '\u0279',
+        't' : '\u0287',
+        'v' : '\u028C',
+        'w' : '\u028D',
+        'y' : '\u028E',
+        'A' : '\u2200',
+        'B' : 'ᙠ',
+        'C' : '\u0186',
+        'D' : 'ᗡ',
+        'E' : '\u018e',
+        'F' : '\u2132',
+        'G' : '\u2141',
+        'J' : '\u017f',
+        'K' : '\u22CA',
+        'L' : '\u02e5',
+        'M' : 'W',
+        'P' : '\u0500',
+        'Q' : '\u038C',
+        'R' : '\u1D1A',
+        'T' : '\u22a5',
+        'U' : '\u2229',
+        'V' : '\u039B',
+        'Y' : '\u2144',
+        '1' : '\u21c2',
+        '2' : '\u1105',
+        '3' : '\u0190',
+        '4' : '\u3123',
+        '5' : '\u078e',
+        '6' : '9',
+        '7' : '\u3125',
+        '&' : '\u214b',
+        '.' : '\u02D9',
+        '"' : '\u201e',
+        ';' : '\u061b',
+        '[' : ']',
+        '(' : ')',
+        '{' : '}',
+        '?' : '\u00BF',
+        '!' : '\u00A1',
+        "\'" : ',',
+        '<' : '>',
+        '\u203E' : '_',
+        '\u00AF' : '_',
+        '\u203F' : '\u2040',
+        '\u2045' : '\u2046',
+        '\u2234' : '\u2235',
+        '\r' : '\n',
+        'ß' : 'ᙠ',
 
-          '\u0308':  '\u0324',
-          'ä' : 'ɐ'+'\u0324',
-          'ö' : 'o'+'\u0324',
-          'ü' : 'n'+'\u0324',
-          'Ä' : '\u2200'+'\u0324',
-          'Ö' : 'O'+'\u0324',
-          'Ü' : '\u2229'+'\u0324',
+        '\u0308':  '\u0324',
+        'ä' : 'ɐ'+'\u0324',
+        'ö' : 'o'+'\u0324',
+        'ü' : 'n'+'\u0324',
+        'Ä' : '\u2200'+'\u0324',
+        'Ö' : 'O'+'\u0324',
+        'Ü' : '\u2229'+'\u0324',
 
-          '´' : ' \u0317',
-          'é' : '\u01DD' + '\u0317',
-          'á' : '\u0250' + '\u0317',
-          'ó' : 'o' + '\u0317',
-          'ú' : 'n' + '\u0317',
-          'É' : '\u018e' + '\u0317',
-          'Á' : '\u2200' + '\u0317',
-          'Ó' : 'O' + '\u0317',
-          'Ú' : '\u2229' + '\u0317',
+        '´' : ' \u0317',
+        'é' : '\u01DD' + '\u0317',
+        'á' : '\u0250' + '\u0317',
+        'ó' : 'o' + '\u0317',
+        'ú' : 'n' + '\u0317',
+        'É' : '\u018e' + '\u0317',
+        'Á' : '\u2200' + '\u0317',
+        'Ó' : 'O' + '\u0317',
+        'Ú' : '\u2229' + '\u0317',
 
-          '`' : ' \u0316',
-          'è' : '\u01DD' + '\u0316',
-          'à' : '\u0250' + '\u0316',
-          'ò' : 'o' + '\u0316',
-          'ù' : 'n' + '\u0316',
-          'È' : '\u018e' + '\u0316',
-          'À' : '\u2200' + '\u0316',
-          'Ò' : 'O' + '\u0316',
-          'Ù' : '\u2229' + '\u0316',
+        '`' : ' \u0316',
+        'è' : '\u01DD' + '\u0316',
+        'à' : '\u0250' + '\u0316',
+        'ò' : 'o' + '\u0316',
+        'ù' : 'n' + '\u0316',
+        'È' : '\u018e' + '\u0316',
+        'À' : '\u2200' + '\u0316',
+        'Ò' : 'O' + '\u0316',
+        'Ù' : '\u2229' + '\u0316',
 
-          '^' : ' \u032E',
-          'ê' : '\u01DD' + '\u032e',
-          'â' : '\u0250' + '\u032e',
-          'ô' : 'o' + '\u032e',
-          'û' : 'n' + '\u032e',
-          'Ê' : '\u018e' + '\u032e',
-          'Â' : '\u2200' + '\u032e',
-          'Ô' : 'O' + '\u032e',
-          'Û' : '\u2229' + '\u032e'
-          // TODO: flip more letters with stuff around them. See http://en.wikipedia.org/wiki/Combining_character
+        '^' : ' \u032E',
+        'ê' : '\u01DD' + '\u032e',
+        'â' : '\u0250' + '\u032e',
+        'ô' : 'o' + '\u032e',
+        'û' : 'n' + '\u032e',
+        'Ê' : '\u018e' + '\u032e',
+        'Â' : '\u2200' + '\u032e',
+        'Ô' : 'O' + '\u032e',
+        'Û' : '\u2229' + '\u032e'
+        // TODO: flip more letters with stuff around them. See http://en.wikipedia.org/wiki/Combining_character
 
       }
     },
@@ -195,7 +203,7 @@ function Lunicode() {
       init: function() {
 
         // invert the map
-        for (i in this.map) {
+        for (var i in this.map) {
           this.map[this.map[i]] = i;
         }
 
@@ -203,17 +211,17 @@ function Lunicode() {
 
       encode: function(text) {
         var ret = [],
-            ch,
-            newLines = [];
+          ch,
+          newLines = [];
 
         for (var i = 0, len = text.length; i < len; i++) {
           ch = text.charAt(i);
 
           // combining diacritical marks: combine with previous character for ä,ö,ü,...
           if (i > 0 && (ch == '\u0308' ||
-                        ch == '\u0300' ||
-                        ch == '\u0301' ||
-                        ch == '\u0302')) {
+            ch == '\u0300' ||
+            ch == '\u0301' ||
+            ch == '\u0302')) {
             ch = this.map[text.charAt(i-1) + ch];
             ret.pop();
           } else {
@@ -239,17 +247,17 @@ function Lunicode() {
 
       decode: function(text) {
         var ret = [],
-            ch,
-            newLines = [];
+          ch,
+          newLines = [];
 
         for (var i = 0, len = text.length; i < len; i++) {
           ch = text.charAt(i);
 
           // combining diacritical marks: combine with previous character for ä,ö,ü,...
           if (i > 0 && (ch == '\u0308' ||
-                        ch == '\u0300' ||
-                        ch == '\u0301' ||
-                        ch == '\u0302')) {
+            ch == '\u0300' ||
+            ch == '\u0301' ||
+            ch == '\u0302')) {
             ch = this.map[text.charAt(i-1) + ch];
             ret.pop();
           } else {
@@ -273,77 +281,77 @@ function Lunicode() {
 
       // Thanks to http://www.macchiato.com/unicode/mirrored-ascii
       map: {
-          'a' : 'ɒ',
-          'b' : 'd',
-          'c' : 'ɔ',
-          'e' : 'ɘ',
-          'f' : 'Ꮈ',
-          'g' : 'ǫ',
-          'h' : 'ʜ',
-          'j' : 'ꞁ',
-          'k' : 'ʞ',
-          'l' : '|',
-          'n' : 'ᴎ',
-          'p' : 'q',
-          'r' : 'ɿ',
-          's' : 'ꙅ',
-          't' : 'ƚ',
-          'y' : 'ʏ',
-          'z' : 'ƹ',
-          'B' : 'ᙠ',
-          'C' : 'Ɔ',
-          'D' : 'ᗡ',
-          'E' : 'Ǝ',
-          'F' : 'ꟻ',
-          'G' : 'Ꭾ',
-          'J' : 'Ⴑ',
-          'K' : '⋊',
-          'L' : '⅃',
-          'N' : 'Ͷ',
-          'P' : 'ꟼ',
-          'Q' : 'Ọ',
-          'R' : 'Я',
-          'S' : 'Ꙅ',
-          'Z' : 'Ƹ',
-          '1' : '',
-          '2' : '',
-          '3' : '',
-          '4' : '',
-          '5' : '',
-          '6' : '',
-          '7' : '',
-          '&' : '',
-          ';' : '',
-          '[' : ']',
-          '(' : ')',
-          '{' : '}',
-          '?' : '⸮',
-          '<' : '>',
+        'a' : 'ɒ',
+        'b' : 'd',
+        'c' : 'ɔ',
+        'e' : 'ɘ',
+        'f' : 'Ꮈ',
+        'g' : 'ǫ',
+        'h' : 'ʜ',
+        'j' : 'ꞁ',
+        'k' : 'ʞ',
+        'l' : '|',
+        'n' : 'ᴎ',
+        'p' : 'q',
+        'r' : 'ɿ',
+        's' : 'ꙅ',
+        't' : 'ƚ',
+        'y' : 'ʏ',
+        'z' : 'ƹ',
+        'B' : 'ᙠ',
+        'C' : 'Ɔ',
+        'D' : 'ᗡ',
+        'E' : 'Ǝ',
+        'F' : 'ꟻ',
+        'G' : 'Ꭾ',
+        'J' : 'Ⴑ',
+        'K' : '⋊',
+        'L' : '⅃',
+        'N' : 'Ͷ',
+        'P' : 'ꟼ',
+        'Q' : 'Ọ',
+        'R' : 'Я',
+        'S' : 'Ꙅ',
+        'Z' : 'Ƹ',
+        '1' : '',
+        '2' : '',
+        '3' : '',
+        '4' : '',
+        '5' : '',
+        '6' : '',
+        '7' : '',
+        '&' : '',
+        ';' : '',
+        '[' : ']',
+        '(' : ')',
+        '{' : '}',
+        '?' : '⸮',
+        '<' : '>',
 
-          'ä' : 'ɒ'+'\u0308',
-          'ß' : 'ᙠ',
+        'ä' : 'ɒ'+'\u0308',
+        'ß' : 'ᙠ',
 
-          '´' : '`',
-          'é' : 'ɘ' + '\u0300',
-          'á' : 'ɒ' + '\u0300',
-          'ó' : 'ò',
-          'ú' : 'ù',
-          'É' : 'Ǝ' + '\u0300',
-          'Á' : 'À',
-          'Ó' : 'Ò',
-          'Ú' : 'Ù',
+        '´' : '`',
+        'é' : 'ɘ' + '\u0300',
+        'á' : 'ɒ' + '\u0300',
+        'ó' : 'ò',
+        'ú' : 'ù',
+        'É' : 'Ǝ' + '\u0300',
+        'Á' : 'À',
+        'Ó' : 'Ò',
+        'Ú' : 'Ù',
 
-          '`' : '´',
-          'è' : 'ɘ' + '\u0301',
-          'à' : 'ɒ' + '\u0301',
-          'È' : 'Ǝ' + '\u0301',
+        '`' : '´',
+        'è' : 'ɘ' + '\u0301',
+        'à' : 'ɒ' + '\u0301',
+        'È' : 'Ǝ' + '\u0301',
 
-          'ê' : 'ɘ' + '\u0302',
-          'â' : 'ɒ' + '\u0302',
-          'Ê' : 'Ǝ' + '\u0302',
+        'ê' : 'ɘ' + '\u0302',
+        'â' : 'ɒ' + '\u0302',
+        'Ê' : 'Ǝ' + '\u0302',
 
-          'Ø' : 'ᴓ',
-          'ø' : 'ᴓ'
+        'Ø' : 'ᴓ',
+        'ø' : 'ᴓ'
 
       }
     },
@@ -414,14 +422,14 @@ function Lunicode() {
 
       encode: function(text) {
         var newText = '',
-            newChar;
-        for (i in text) {
+          newChar;
+        for (var i in text) {
           newChar = text[i];
 
           // Middle
           // Put just one of the middle characters there, or it gets crowded
           if (this.options.middle) {
-              newChar += this.diacriticsMiddle[Math.floor(Math.random()*this.diacriticsMiddle.length)]
+            newChar += this.diacriticsMiddle[Math.floor(Math.random()*this.diacriticsMiddle.length)]
           }
 
           // Top
@@ -434,7 +442,7 @@ function Lunicode() {
             //                 x%: 100-x% of maxHeight to maxHeight
             var diacriticsTopLength = this.diacriticsTop.length - 1;
             for (var  count = 0,
-                      len = this.options.maxHeight - Math.random()*((this.options.randomization/100)*this.options.maxHeight); count < len; count++) {
+                   len = this.options.maxHeight - Math.random()*((this.options.randomization/100)*this.options.maxHeight); count < len; count++) {
 
               newChar += this.diacriticsTop[Math.floor(Math.random()*diacriticsTopLength)]
 
@@ -448,7 +456,7 @@ function Lunicode() {
 
             var diacriticsBottomLength = this.diacriticsBottom.length - 1;
             for (var  count = 0,
-                      len = this.options.maxHeight - Math.random()*((this.options.randomization/100)*this.options.maxHeight); count < len; count++) {
+                   len = this.options.maxHeight - Math.random()*((this.options.randomization/100)*this.options.maxHeight); count < len; count++) {
 
               newChar += this.diacriticsBottom[Math.floor(Math.random()*diacriticsBottomLength)]
 
@@ -464,9 +472,9 @@ function Lunicode() {
 
       decode: function(text) {
         var newText = '',
-            charCode;
+          charCode;
 
-        for (i in text) {
+        for (var i in text) {
           charCode = text[i].charCodeAt(0);
           if (charCode < 768 || charCode > 865) {
             newText += text[i];
@@ -514,7 +522,7 @@ function Lunicode() {
         }
 
         // invert the map
-        for (i in this.map) {
+        for (var i in this.map) {
           this.mapInverse[this.map[i]] = i;
         }
 
@@ -522,10 +530,10 @@ function Lunicode() {
 
       encode: function(text) {
         var ret = "",
-            ch,
-            first = true;
+          ch,
+          first = true;
 
-        for (i in text) {
+        for (var i in text) {
           ch = this.map[text[i]];
 
           // No dedicated circled character available? Use a Combining Diacritical Mark surrounded
@@ -548,15 +556,15 @@ function Lunicode() {
 
       decode: function(text) {
         var ret = "",
-            ch,
-            newRet = '';
+          ch,
+          newRet = '';
 
-        for (i in text) {
+        for (var i in text) {
           ch = this.mapInverse[text[i]];
           ret += ((typeof(ch) == "undefined") ? text[i] : ch);
         }
 
-        for (i in ret) {
+        for (var i in ret) {
           ch = ret[i].charCodeAt(0);
           if (ch != 160 && ch != 8239 && ch != 8413) {
             newRet += ret[i];
@@ -578,10 +586,10 @@ function Lunicode() {
 
       encode: function(text) {
         var ret = "",
-            ch,
-            first = true;
+          ch,
+          first = true;
 
-        for (i in text) {
+        for (var i in text) {
           if (text[i].charCodeAt(0) >= 33) {
             ch = text[i] + String.fromCharCode(8414);
             if (!first) {
@@ -599,9 +607,9 @@ function Lunicode() {
 
       decode: function(text) {
         var ret = "",
-            ch;
+          ch;
 
-        for (i in text) {
+        for (var i in text) {
           ch = text[i].charCodeAt(0);
           if (ch != 160 && ch != 8239 && ch != 8414) {
             ret += text[i];
@@ -619,10 +627,10 @@ function Lunicode() {
 
       encode: function(text) {
         var ret = "",
-            ch,
-            first = true;
+          ch,
+          first = true;
 
-        for (i in text) {
+        for (var i in text) {
           if (text[i].charCodeAt(0) >= 33) {
             ch = text[i] + String.fromCharCode(8419);
             if (!first) {
@@ -640,9 +648,9 @@ function Lunicode() {
 
       decode: function(text) {
         var ret = "",
-            ch;
+          ch;
 
-        for (i in text) {
+        for (var i in text) {
           ch = text[i].charCodeAt(0);
           if (ch != 160 && ch != 8239 && ch != 8419) {
             ret += text[i];
@@ -659,7 +667,7 @@ function Lunicode() {
       init: function() {
 
         // invert the map
-        for (i in this.map) {
+        for (var i in this.map) {
           this.map[this.map[i]] = i;
         }
 
@@ -667,7 +675,7 @@ function Lunicode() {
 
       encode: function(text) {
         var ret = '',
-            ch;
+          ch;
 
         for (var i = 0, len = text.length; i < len; i++) {
           ch = this.map[text.charAt(i)];
@@ -683,12 +691,12 @@ function Lunicode() {
 
       decode: function(text) {
         var ret = '',
-            ch;
+          ch;
 
         for (var i = 0, len = text.length; i < len; i++) {
           ch = this.map[text.charAt(i)];
           if (typeof(ch) == "undefined") {
-              ch = text.charAt(i);
+            ch = text.charAt(i);
           }
           ret += ch;
         }
@@ -697,107 +705,107 @@ function Lunicode() {
 
       // Thanks to Eddie Ringle for most lowercase letters: http://funicode.com
       map: {
-          'a' : 'ą',
-          'b' : 'ҍ',
-          'c' : 'ç',
-          'd' : 'ժ',
-          'e' : 'ҽ',
-          'f' : 'ƒ',
-          'g' : 'ց',
-          'h' : 'հ',
-          'i' : 'ì',
-          'j' : 'ʝ',
-          'k' : 'ҟ',
-          'l' : 'Ӏ',
-          'm' : 'ʍ',
-          'n' : 'ղ',
-          'o' : 'օ',
-          'p' : 'ք',
-          'q' : 'զ',
-          'r' : 'ɾ',
-          's' : 'ʂ',
-          't' : 'է',
-          'u' : 'մ',
-          'v' : 'ѵ',
-          'w' : 'ա',
-          'x' : '×',
-          'y' : 'վ',
-          'z' : 'Հ',
-          'A' : 'Ⱥ',
-          'B' : 'β',
-          'C' : '↻',
-          'D' : 'Ꭰ',
-          'E' : 'Ɛ',
-          'F' : 'Ƒ',
-          'G' : 'Ɠ',
-          'H' : 'Ƕ',
-          'I' : 'į',
-          'J' : 'ل',
-          'K' : 'Ҡ',
-          'L' : 'Ꝉ',
-          'M' : 'Ɱ',
-          'N' : 'ហ',
-          'O' : 'ට',
-          'P' : 'φ',
-          'Q' : 'Ҩ',
-          'R' : 'འ',
-          'S' : 'Ϛ',
-          'T' : 'Ͳ',
-          'U' : 'Ա',
-          'V' : 'Ỽ',
-          'W' : 'చ',
-          'X' : 'ჯ',
-          'Y' : 'Ӌ',
-          'Z' : 'ɀ',
-          '0' : '⊘',
-          '1' : '��',
-          '2' : 'ϩ',
-          '3' : 'Ӡ',
-          '4' : '५',
-          '5' : 'Ƽ',
-          '6' : 'Ϭ',
-          '7' : '7',
-          '8' : '��',
-          '9' : '९',
-          '&' : '⅋',
-          '(' : '{',
-          ')' : '}',
-          '{' : '(',
-          '}' : ')',
+        'a' : 'ą',
+        'b' : 'ҍ',
+        'c' : 'ç',
+        'd' : 'ժ',
+        'e' : 'ҽ',
+        'f' : 'ƒ',
+        'g' : 'ց',
+        'h' : 'հ',
+        'i' : 'ì',
+        'j' : 'ʝ',
+        'k' : 'ҟ',
+        'l' : 'Ӏ',
+        'm' : 'ʍ',
+        'n' : 'ղ',
+        'o' : 'օ',
+        'p' : 'ք',
+        'q' : 'զ',
+        'r' : 'ɾ',
+        's' : 'ʂ',
+        't' : 'է',
+        'u' : 'մ',
+        'v' : 'ѵ',
+        'w' : 'ա',
+        'x' : '×',
+        'y' : 'վ',
+        'z' : 'Հ',
+        'A' : 'Ⱥ',
+        'B' : 'β',
+        'C' : '↻',
+        'D' : 'Ꭰ',
+        'E' : 'Ɛ',
+        'F' : 'Ƒ',
+        'G' : 'Ɠ',
+        'H' : 'Ƕ',
+        'I' : 'į',
+        'J' : 'ل',
+        'K' : 'Ҡ',
+        'L' : 'Ꝉ',
+        'M' : 'Ɱ',
+        'N' : 'ហ',
+        'O' : 'ට',
+        'P' : 'φ',
+        'Q' : 'Ҩ',
+        'R' : 'འ',
+        'S' : 'Ϛ',
+        'T' : 'Ͳ',
+        'U' : 'Ա',
+        'V' : 'Ỽ',
+        'W' : 'చ',
+        'X' : 'ჯ',
+        'Y' : 'Ӌ',
+        'Z' : 'ɀ',
+        '0' : '⊘',
+        '1' : '\uD835\uDFD9',
+        '2' : 'ϩ',
+        '3' : 'Ӡ',
+        '4' : '५',
+        '5' : 'Ƽ',
+        '6' : 'Ϭ',
+        '7' : '7',
+        '8' : '\uD835\uDFE0',
+        '9' : '९',
+        '&' : '⅋',
+        '(' : '{',
+        ')' : '}',
+        '{' : '(',
+        '}' : ')',
 
-          'ä' : 'ą'+'\u0308',
-          'ö' : 'օ'+'\u0308',
-          'ü' : 'մ'+'\u0308',
-          'Ä' : 'Ⱥ'  + '\u0308',
-          'Ö' : 'ට'+'\u0308',
-          'Ü' : 'Ա'+'\u0308',
+        'ä' : 'ą'+'\u0308',
+        'ö' : 'օ'+'\u0308',
+        'ü' : 'մ'+'\u0308',
+        'Ä' : 'Ⱥ'  + '\u0308',
+        'Ö' : 'ට'+'\u0308',
+        'Ü' : 'Ա'+'\u0308',
 
-          'é' : 'ҽ' + '\u0301',
-          'á' : 'ą' + '\u0301',
-          'ó' : 'օ' + '\u0301',
-          'ú' : 'մ' + '\u0301',
-          'É' : 'Ɛ' + '\u0301',
-          'Á' : 'Ⱥ' +  '\u0301',
-          'Ó' : 'ට' + '\u0301',
-          'Ú' : 'Ա' + '\u0301',
+        'é' : 'ҽ' + '\u0301',
+        'á' : 'ą' + '\u0301',
+        'ó' : 'օ' + '\u0301',
+        'ú' : 'մ' + '\u0301',
+        'É' : 'Ɛ' + '\u0301',
+        'Á' : 'Ⱥ' +  '\u0301',
+        'Ó' : 'ට' + '\u0301',
+        'Ú' : 'Ա' + '\u0301',
 
-          'è' : 'ҽ' + '\u0300',
-          'à' : 'ą' + '\u0300',
-          'ò' : 'օ' + '\u0300',
-          'ù' : 'մ' + '\u0300',
-          'È' : 'Ɛ' + '\u0300',
-          'À' : 'Ⱥ'  +  '\u0300',
-          'Ò' : 'ට' + '\u0300',
-          'Ù' : 'Ա' + '\u0300',
+        'è' : 'ҽ' + '\u0300',
+        'à' : 'ą' + '\u0300',
+        'ò' : 'օ' + '\u0300',
+        'ù' : 'մ' + '\u0300',
+        'È' : 'Ɛ' + '\u0300',
+        'À' : 'Ⱥ'  +  '\u0300',
+        'Ò' : 'ට' + '\u0300',
+        'Ù' : 'Ա' + '\u0300',
 
-          'ê' : 'ҽ' + '\u0302',
-          'â' : 'ą' + '\u0302',
-          'ô' : 'օ' + '\u0302',
-          'û' : 'մ' + '\u0302',
-          'Ê' : 'Ɛ' + '\u0302',
-          'Â' : 'Ⱥ'  +  '\u0302',
-          'Ô' : 'ට' + '\u0302',
-          'Û' : 'Ա' + '\u0302'
+        'ê' : 'ҽ' + '\u0302',
+        'â' : 'ą' + '\u0302',
+        'ô' : 'օ' + '\u0302',
+        'û' : 'մ' + '\u0302',
+        'Ê' : 'Ɛ' + '\u0302',
+        'Â' : 'Ⱥ'  +  '\u0302',
+        'Ô' : 'ට' + '\u0302',
+        'Û' : 'Ա' + '\u0302'
       }
     },
 
@@ -807,7 +815,7 @@ function Lunicode() {
       init: function() {
 
         // invert the map
-        for (i in this.map) {
+        for (var i in this.map) {
           this.map[this.map[i]] = i;
         }
 
@@ -815,7 +823,7 @@ function Lunicode() {
 
       encode: function(text) {
         var ret = '',
-            ch;
+          ch;
         text = text.toUpperCase();
         for (var i = 0, len = text.length; i < len; i++) {
           ch = this.map[text.charAt(i)];
@@ -831,12 +839,12 @@ function Lunicode() {
 
       decode: function(text) {
         var ret = '',
-            ch;
+          ch;
 
         for (var i = 0, len = text.length; i < len; i++) {
           ch = this.map[text.charAt(i)];
           if (typeof(ch) == "undefined") {
-              ch = text.charAt(i);
+            ch = text.charAt(i);
           }
           ret += ch;
         }
@@ -845,32 +853,32 @@ function Lunicode() {
 
       // TODO: Find small lower case letters
       map: {
-          'A' : 'ᴀ',
-          'B' : 'ʙ',
-          'C' : 'ᴄ',
-          'D' : 'ᴅ',
-          'E' : 'ᴇ',
-          'F' : 'ꜰ',
-          'G' : 'ɢ',
-          'H' : 'ʜ',
-          'I' : 'ɪ',
-          'J' : 'ᴊ',
-          'K' : 'ᴋ',
-          'L' : 'ʟ',
-          'M' : 'ᴍ',
-          'N' : 'ɴ',
-          'O' : 'ᴏ',
-          'P' : 'ᴘ',
-          'Q' : 'Q',
-          'R' : 'ʀ',
-          'S' : 'ꜱ',
-          'T' : 'ᴛ',
-          'U' : 'ᴜ',
-          'V' : 'ᴠ',
-          'W' : 'ᴡ',
-          'X' : 'x',
-          'Y' : 'ʏ',
-          'Z' : 'ᴢ'
+        'A' : 'ᴀ',
+        'B' : 'ʙ',
+        'C' : 'ᴄ',
+        'D' : 'ᴅ',
+        'E' : 'ᴇ',
+        'F' : 'ꜰ',
+        'G' : 'ɢ',
+        'H' : 'ʜ',
+        'I' : 'ɪ',
+        'J' : 'ᴊ',
+        'K' : 'ᴋ',
+        'L' : 'ʟ',
+        'M' : 'ᴍ',
+        'N' : 'ɴ',
+        'O' : 'ᴏ',
+        'P' : 'ᴘ',
+        'Q' : 'Q',
+        'R' : 'ʀ',
+        'S' : 'ꜱ',
+        'T' : 'ᴛ',
+        'U' : 'ᴜ',
+        'V' : 'ᴠ',
+        'W' : 'ᴡ',
+        'X' : 'x',
+        'Y' : 'ʏ',
+        'Z' : 'ᴢ'
       }
     }
 
@@ -885,7 +893,7 @@ function Lunicode() {
 
 
   // init
-  for (i in this.tools) {
+  for (var i in this.tools) {
     this.tools[i].init();
   }
 
@@ -894,10 +902,10 @@ function Lunicode() {
   // Encode every character: U+00A0 -> &#x00a0; etc.
   this.getHTML = function(text) {
     var html = '',
-        ch,
-        lastSpaceWasNonBreaking = true, // for alternating [non-braking] spaces
-        highSurrogate = 0,
-        codepoint = 0;
+      ch,
+      lastSpaceWasNonBreaking = true, // for alternating [non-braking] spaces
+      highSurrogate = 0,
+      codepoint = 0;
 
     for (var i = 0, len = text.length; i < len; i++) {
       ch = text.charCodeAt(i);
@@ -907,8 +915,8 @@ function Lunicode() {
         html += '<br>\n';
         lastSpaceWasNonBreaking = true;
 
-      // space: add alternating space and non-breaking space (U+00A0). Otherwise
-      // a series of normal spaces       would collapse to one in the browser
+        // space: add alternating space and non-breaking space (U+00A0). Otherwise
+        // a series of normal spaces       would collapse to one in the browser
       } else if (ch == 32) {
         if (lastSpaceWasNonBreaking) {
           html += ' ';
@@ -918,8 +926,8 @@ function Lunicode() {
           lastSpaceWasNonBreaking = true;
         }
 
-      // Normal character: Decode. Special cases for higher numbers:
-      // http://en.wikipedia.org/wiki/Mapping_of_Unicode_characters#Surrogates
+        // Normal character: Decode. Special cases for higher numbers:
+        // http://en.wikipedia.org/wiki/Mapping_of_Unicode_characters#Surrogates
       } else {
 
 
@@ -928,7 +936,7 @@ function Lunicode() {
           highSurrogate = ch;
           codepoint = 0;
 
-        // last character was high surrogate: Combine with low surrogate
+          // last character was high surrogate: Combine with low surrogate
         } else if (highSurrogate > 0) {
 
           // If char is low surrogate:
@@ -937,7 +945,7 @@ function Lunicode() {
           }
           highSurrogate = 0;
 
-        // no surrogates: Just take the character
+          // no surrogates: Just take the character
         } else {
           codepoint = ch;
         }
@@ -953,3 +961,5 @@ function Lunicode() {
     return html;
   }
 }
+
+export { Lunicode };

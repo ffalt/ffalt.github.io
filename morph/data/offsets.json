@@ -1,0 +1,50 @@
+{
+	"single": [
+		{
+			"name": "Fullwide",
+			"offset": 65248
+		},
+		{
+			"name": "Monospace",
+			"offset": 120367
+		},
+		{
+			"name": "Double Struck",
+			"offset": 120055,
+			"info": {
+				"name": "Wikipedia",
+				"link": "http://en.wikipedia.org/wiki/Blackboard_bold"
+			}
+		},
+		{
+			"name": "Courier",
+			"offset": 120367
+		}
+	],
+	"groups": [
+		{
+			"name": "Fraktur",
+			"default": 120003,
+			"bold": 120107
+		},
+		{
+			"name": "Math",
+			"default": 0,
+			"bold": 119743,
+			"italic": 119795,
+			"bolditalic": 119847
+		},
+		{
+			"name": "Serif",
+			"default": 119899,
+			"bold": 119951
+		},
+		{
+			"name": "Sans Serif",
+			"default": 120159,
+			"bold": 120211,
+			"italic": 120263,
+			"bolditalic": 120315
+		}
+	]
+}

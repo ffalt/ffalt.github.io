@@ -1,0 +1,13 @@
+{
+	"name": "ffalt.github.io",
+	"version": "1.0.0",
+	"description": "ffalt.github.io - static site, no bundler",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"start": "npx --yes serve .",
+		"test": "node --test morph/test/"
+	},
+	"author": "ffalt",
+	"license": "MIT"
+}
