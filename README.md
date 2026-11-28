@@ -7,7 +7,20 @@ Static site served straight from this repository by GitHub Pages. Provides featu
 [![GitHub Streak](https://streak-stats.demolab.com?user=ffalt&theme=whatsapp-dark2&card_width=830)](https://git.io/streak-stats)
 
 
-  <img height=200 src="https://github-readme-stats.vercel.app/api?username=ffalt&show_icons=true&theme=gotham#gh-dark-mode-only" />
-  <img height=200 src="https://github-readme-stats.vercel.app/api/top-langs/?username=ffalt&layout=compact&langs_count=8&hide=jupyter%20notebook&card_width=330&theme=gotham#gh-dark-mode-only" />
-  <img height=200 src="https://github-readme-stats.vercel.app/api?username=ffalt&show_icons=true&theme=catppuccin_latte#gh-light-mode-only" />
-  <img height=200 src="https://github-readme-stats.vercel.app/api/top-langs/?username=ffalt&layout=compact&langs_count=8&hide=jupyter%20notebook&card_width=330&theme=catppuccin_latte#gh-light-mode-only" />
+<picture>
+  <source
+    srcset="https://github-stats-extended.vercel.app/api?username=ffalt&line_height=40px&show_icons=true&theme=dark_github"
+    media="(prefers-color-scheme: dark)"
+  />
+  <!-- light mode -->
+  <img src="https://github-stats-extended.vercel.app/api?username=ffalt&line_height=40px&show_icons=true&theme=light_github" />
+</picture>
+
+<picture>
+  <source
+    srcset="https://github-stats-extended.vercel.app/api/top-langs/?username=ffalt&theme=dark_github"
+    media="(prefers-color-scheme: dark)"
+  />
+  <!-- light mode -->
+  <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=ffalt&theme=light_github" />
+</picture>
