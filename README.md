@@ -5,9 +5,17 @@ Static site served straight from this repository by GitHub Pages. Provides featu
 ## Github Stats
 
 <p align="center">
+<picture>
+  <source
+    srcset="https://streak-stats.demolab.com?user=ffalt&theme=github-dark"
+    media="(prefers-color-scheme: dark)"
+  />
+  <!-- light mode -->
+  <img src="https://streak-stats.demolab.com?user=ffalt&theme=github-light" />
+</picture>
+</p>
 
-[![GitHub Streak](https://streak-stats.demolab.com?user=ffalt&theme=whatsapp-dark2&card_width=830)](https://git.io/streak-stats)
-
+<p align="center">
 <picture>
   <source
     srcset="https://github-stats-extended.vercel.app/api?username=ffalt&line_height=40px&show_icons=true&theme=dark_github"
